@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Buat Baper Naya ❤️</title>
+  <style>
+    :root{
+      --bg1: #ff9a9e;
+      --bg2: #fecfef;
+      --card: rgba(255,255,255,0.85);
+      --accent: #ff4d6d;
+      --muted: #6b6b6b;
+      --glass: rgba(255,255,255,0.55);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    .wrap{
+      width:100%;
+      max-width:920px;
+      display:grid;
+      grid-template-columns: 420px 1fr;
+      gap:24px;
+      align-items:center;
+    }
+    .card{
+      background:var(--card);
+      border-radius:20px;
+      padding:24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      backdrop-filter: blur(6px);
+    }
+    h1{
+      margin:0 0 8px 0;
+      font-size:20px;
+      letter-spacing:0.2px;
+    }
+    p.lead{margin:0 0 18px 0;color:var(--muted)}
+    label{display:block;font-size:13px;color:#444;margin:10px 0 6px}
+    input[type="text"], select, textarea{
+      width:100%;
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid rgba(0,0,0,0.08);
+      outline:none;
+      font-size:14px;
+    }
+    .row{display:flex;gap:12px}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:12px;
+      background:linear-gradient(90deg,var(--accent),#ff7a88);
+      color:white;
+      border:0;
+      cursor:pointer;
+      box-shadow: 0 6px 18px rgba(255,77,109,0.18);
+      font-weight:600;
+    }
+    .btn.ghost{
+      background:transparent;
+      color:var(--accent);
+      border:1px solid rgba(255,77,109,0.18);
+      box-shadow:none;
+    }
+    .preview{
+      min-height:220px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      gap:12px;
+      position:relative;
+    }
+    .message{
+      font-size:18px;
+      line-height:1.45;
+      color:#2b2b2b;
+      padding:18px;
+      border-radius:14px;
+      max-width:600px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.75));
+      box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+    }
+    .small{font-size:13px;color:var(--muted)}
+    .meta{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:8px}
+    .chip{background:var(--glass);padding:8px 10px;border-radius:999px;font-size:13px}
+    .heart{
+      width:86px;height:86px;
+      display:inline-block;
+      transform:rotate(-20deg);
+      filter:drop-shadow(0 8px 20px rgba(255,77,109,0.25));
+      animation: beat 1.2s infinite ease-in-out;
+    }
+    @keyframes beat{
+      0%{transform: scale(0.96) rotate(-20deg)}
+      50%{transform: scale(1.06) rotate(-20deg)}
+      100%{transform: scale(0.96) rotate(-20deg)}
+    }
+    footer{font-size:12px;color:#fff;margin-top:8px;text-align:center}
+    /* responsive */
+    @media (max-width:880px){
+      .wrap{grid-template-columns:1fr; padding:0}
+      .heart{width:64px;height:64px}
+    }
+
+    /* small floating hearts for confetti */
+    .floating-heart{
+      position:fixed;
+      pointer-events:none;
+      z-index:9999;
+      transform-origin:center;
+      will-change:transform,opacity,top,left;
+      font-size:20px;
+      text-shadow:0 4px 10px rgba(0,0,0,0.12);
+    }
+
+    /* copy button */
+    .copybtn{
+      padding:8px 10px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);background:white;cursor:pointer;font-size:13px
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Buat Baper Pacar</h1>
+      <p class="lead">Isi data singkat, pilih gaya, lalu klik <strong>Buat Baper!</strong>. Nanti muncul pesan manis & animasi.</p>
+
+      <label>Nama pasangan</label>
+      <input id="name" type="text" placeholder="contoh: Ayu / Dimas" maxlength="30">
+
+      <div style="display:flex;gap:12px;margin-top:12px;">
+        <div style="flex:1">
+          <label>Gaya pesan</label>
+          <select id="style">
+            <option value="romantis">Romantis</option>
+            <option value="lucu">Lucu & Bikin Senyum</option>
+            <option value="nostalgia">Nostalgia</option>
+          </select>
+        </div>
+        <div style="width:140px">
+          <label>Durasi pacaran (opsional)</label>
+          <input id="months" type="text" placeholder="e.g. 2 bulan" maxlength="20">
+        </div>
+      </div>
+
+      <label style="margin-top:12px">Tambahkan kata-kata personal (opsional)</label>
+      <textarea id="custom" rows="3" placeholder="Contoh: ingat waktu kita hujan-hujanan?"></textarea>
+
+      <div style="display:flex;gap:12px;margin-top:14px;align-items:center">
+        <button class="btn" id="makeBtn">💘 Buat Baper!</button>
+        <button class="btn ghost" id="surpriseBtn">🎲 Kejutan acak</button>
+        <div style="margin-left:auto">
+          <button class="copybtn" id="copyBtn">Salin pesan</button>
+        </div>
+      </div>
+
+      <div style="margin-top:14px" class="small">Tip: gunakan pesan sebagai DM, catatan kecil, atau screenshot — jujur dan personalisasi biar makin menyentuh.</div>
+    </div>
+
+    <div class="card preview" id="previewCard">
+      <svg class="heart" viewBox="0 0 24 24" fill="none" aria-hidden>
+        <path d="M12 21s-7-4.35-9.24-6.6C-0.06 11.88 2.05 6 6.6 6 8.94 6 10.3 7.5 12 9.12 13.7 7.5 15.06 6 17.4 6c4.55 0 6.66 5.88 3.84 8.4C19 16.65 12 21 12 21z" fill="#ff4d6d"/>
+      </svg>
+
+      <div id="messageBox" class="message">Halo.. isi nama pasangan lalu klik <strong>Buat Baper!</strong></div>
+
+      <div class="meta">
+        <div class="chip" id="metaName">—</div>
+        <div class="chip" id="metaStyle">—</div>
+        <div class="chip" id="metaMonths">—</div>
+      </div>
+
+      <footer>
+        Buat dengan ❤️ — Cocok untuk hari jadi, ulang tahun, atau sekadar bikin dia senyum.
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // Templates
+    const TEMPLATES = {
+      romantis: [
+        "Kalau kamu jadi bintang, aku rela jadi malam. Agar setiap malam aku selalu melihat kamu bersinar.",
+        "Kadang aku nggak nyadar, tapi semua hal kecil yang kamu lakukan bikin aku jatuh lagi dan lagi.",
+        "Kamu bukan sekadar bagian dari hari-hariku — kamu adalah alasan banyak senyumku."
+      ],
+      lucu: [
+        "Kamu tau nggak? Kalau ada lomba manis, aku pasti pilih kamu jadi juara 1 sampai 3.",
+        "Kamu itu kayak charger — kelihatan kecil tapi bikin hidup aku nggak lemot lagi.",
+        "Kalau hatiku jadi aplikasi, kamu pasti jadi update yang selalu kubuka."
+      ],
+      nostalgia: [
+        "Ingat nggak waktu pertama kali kita ketemu? Sejak itu semua jadi lebih hangat.",
+        "Ada banyak momen yang membuat aku kangen — dan semua itu ada kamu di dalamnya.",
+        "Setiap kali aku lewat tempat yang pernah kita datangi, rasanya seperti film pendek yang selalu pengin diputar ulang."
+      ]
+    };
+
+    const nameInput = document.getElementById('name')
+    const styleSelect = document.getElementById('style')
+    const monthsInput = document.getElementById('months')
+    const customInput = document.getElementById('custom')
+    const makeBtn = document.getElementById('makeBtn')
+    const surpriseBtn = document.getElementById('surpriseBtn')
+    const messageBox = document.getElementById('messageBox')
+    const metaName = document.getElementById('metaName')
+    const metaStyle = document.getElementById('metaStyle')
+    const metaMonths = document.getElementById('metaMonths')
+    const copyBtn = document.getElementById('copyBtn')
+
+    function escapeText(str){
+      // very simple XSS defense for demo
+      const span = document.createElement('span');
+      span.textContent = str;
+      return span.innerHTML;
+    }
+
+    function pickRandom(arr){
+      return arr[Math.floor(Math.random()*arr.length)]
+    }
+
+    function generateMessage({name, style, months, custom}) {
+      const templates = TEMPLATES[style] || TEMPLATES['romantis']
+      let base = pickRandom(templates)
+
+      // personalize
+      if(name) {
+        // small variations
+        const startPhrases = [
+          `Sayang ${name}, `,
+          `${name} sayang, `,
+          `Untuk ${name}, `
+        ]
+        base = pickRandom(startPhrases) + base.charAt(0).toLowerCase() + base.slice(1)
+      }
+
+      if(months) {
+        base += ` Kita udah bareng selama ${months}.`
+      }
+
+      if(custom) {
+        // attach custom with gentle punctuation
+        base += ` ${custom.trim().startsWith('.') ? custom.trim() : '— ' + custom.trim()}`
+      }
+
+      // friendly closing
+      const closes = [
+        "Selalu ada aku yang sayang kamu.",
+        "Peluk dari jauh dulu ya ❤️",
+        "Mau ketawa bareng terus sama kamu."
+      ]
+      base += `\n\n${pickRandom(closes)}`
+
+      return base
+    }
+
+    function showMessage(text, style){
+      // safe insert
+      messageBox.innerHTML = escapeText(text).replace(/\n/g,'<br>');
+      metaName.textContent = nameInput.value ? nameInput.value : 'Nama kosong';
+      metaStyle.textContent = style.charAt(0).toUpperCase()+style.slice(1);
+      metaMonths.textContent = monthsInput.value ? monthsInput.value : '-';
+      spawnFloatingHearts(18);
+    }
+
+    makeBtn.addEventListener('click', ()=>{
+      const name = nameInput.value.trim()
+      const style = styleSelect.value
+      const months = monthsInput.value.trim()
+      const custom = customInput.value.trim()
+
+      const msg = generateMessage({name, style, months, custom})
+      showMessage(msg, style)
+      animateCard()
+    })
+
+    surpriseBtn.addEventListener('click', ()=>{
+      // randomize fields a bit
+      const names = ["Sayang","Sayangku","Cinta","Manisku","Sayangmm"]
+      nameInput.value = pickRandom(names)
+      styleSelect.value = pickRandom(Object.keys(TEMPLATES))
+      monthsInput.value = `${Math.floor(Math.random()*11)+1} bulan`
+      customInput.value = pickRandom(["Ingat ga waktu kita nonton film?.", "Mau makan bareng lagi ya!", "Kamu selalu bikin aku kangen."])
+      makeBtn.click()
+    })
+
+    copyBtn.addEventListener('click', async ()=>{
+      const text = messageBox.innerText || messageBox.textContent
+      try{
+        await navigator.clipboard.writeText(text)
+        copyBtn.textContent = 'Tersalin ✓'
+        setTimeout(()=>copyBtn.textContent = 'Salin pesan',1400)
+      }catch(e){
+        // fallback
+        const ta = document.createElement('textarea')
+        ta.value = text
+        document.body.appendChild(ta)
+        ta.select()
+        document.execCommand('copy')
+        document.body.removeChild(ta)
+        copyBtn.textContent = 'Tersalin ✓'
+        setTimeout(()=>copyBtn.textContent = 'Salin pesan',1400)
+      }
+    })
+
+    // Simple floating hearts confetti
+    function spawnFloatingHearts(count=12){
+      for(let i=0;i<count;i++){
+        createHeart()
+      }
+    }
+
+    function createHeart(){
+      const heart = document.createElement('div')
+      heart.className = 'floating-heart'
+      heart.style.left = (50 + (Math.random()*60 -30)) + '%'
+      heart.style.top = (20 + Math.random()*40) + '%'
+      heart.style.opacity = 0
+      heart.style.fontSize = (12 + Math.random()*28) + 'px'
+      heart.innerHTML = pickRandom(['❤️','💗','💖','💕','💘'])
+      document.body.appendChild(heart)
+
+      // animate
+      const dx = (Math.random()*200 - 100)
+      const dy = -(100 + Math.random()*220)
+      const rot = (Math.random()*120 - 60)
+      const duration = 1500 + Math.random()*1200
+
+      // using CSS transitions
+      heart.style.transition = `transform ${duration}ms cubic-bezier(.2,.9,.2,1), opacity ${duration}ms linear`
+      requestAnimationFrame(()=> {
+        heart.style.opacity = 1
+        heart.style.transform = `translate(${dx}px, ${dy}px) rotate(${rot}deg) scale(${0.6 + Math.random()*1.3})`
+      })
+
+      setTimeout(()=> {
+        heart.style.opacity = 0
+      }, duration - 350)
+
+      setTimeout(()=> {
+        if(heart && heart.parentNode) heart.parentNode.removeChild(heart)
+      }, duration + 250)
+    }
+
+    // small pulse card effect
+    function animateCard(){
+      const card = document.getElementById('previewCard')
+      card.animate([
+        {transform: 'scale(0.99)'},
+        {transform: 'scale(1.02)'},
+        {transform: 'scale(1)'}
+      ], {duration: 550, easing: 'cubic-bezier(.2,.8,.2,1)'})
+    }
+
+    // initial demo message
+    document.addEventListener('DOMContentLoaded', ()=>{
+      showMessage("Isi nama pasangan lalu klik Buat Baper! Coba tambahkan kenangan kecil supaya makin menyentuh.", 'romantis')
+    })
+  </script>
+</body>
+</html>
